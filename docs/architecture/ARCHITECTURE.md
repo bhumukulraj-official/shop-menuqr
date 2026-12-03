@@ -1,40 +1,51 @@
 # Architecture — MenuQR Pro
 
-Status: approved minimal design. No source code, migrations or runtime behavior is claimed to exist.
+Status: proposed minimal design for the ₹27,000 bounded pilot. No source code, migrations or runtime behavior is claimed to exist. Explicit decisions are in `ADR.md`.
 
 ## Deployment shape and modules
-**Next.js full-stack application with server-side domain modules.** Prefer one deployable business backend to keep the ₹27,000 envelope realistic. The list originally suggests: `Next.js, Node.js, Supabase, Razorpay`. Select maintained supported versions during implementation; do not freeze Next.js 14 or particular AI model names merely because the idea list mentions them.
 
-Modules: identity/configuration → menu, item, availability → provider adapters → audit/error handling. UI requests pass through server-side validation and domain permissions before database writes or provider calls. For a worker-only tool, configuration uses an operator-only file/environment, not unnecessary registration screens.
+**One Next.js full-stack application with a mobile public menu.** Modules: operator identity/menu management → category/item/photo/price → versioned publish → stable QR slug → availability toggle → manual recommendation → static UPI instructions → audit/error handling. Every mutation passes server-side validation and restaurant-scope authorization. No ordering, POS, payment verification or recommendation engine exists.
 
-Data flow: authorized input → validation/limits → persist minimal record → apply domain logic → human review where required → authorized external action/export → persisted outcome. Slow external operations use a bounded job table/worker where necessary. Start with cron or Postgres-backed job records; add Redis/BullMQ only if workflow concurrency/retry demands justify the extra service (the workflow-builder idea may warrant it after measurement).
+Data flow: draft menu → validated publish version → atomic live switch → public QR menu → availability/recommendation/UPI rendering. Publish/toggle are synchronous and version-checked; image processing is bounded. A failed publish/toggle preserves the prior live menu and shows retryable evidence.
 
-## Conceptual data model
-- `Menu(restaurantId,slug)`
-- `MenuItem(categoryId,pricePaise,available)`
-- `MenuView(menuId,day,count)`
-- Add stable IDs, created/updated timestamps and owner/business scope to persisted entities; keep personal fields only when required.
-- Job/Event when asynchronous: id, sourceEventId (unique per provider), entityId, state, attempts, nextAttemptAt and sanitized lastError. Replaying the same event must not duplicate an external effect.
-- AuditEntry: actor, action, resource, timestamp, outcome; redact tokens and sensitive bodies.
+## Conceptual data model and access
 
-Storage proposal: **PostgreSQL for business records and job/event state**. Objects are private by default and referenced by key; downloads require authorized expiring links. DB foreign keys and indexes are to be implemented after entity/volume approval, not presumed present. Enforce relationship ownership and unique provider IDs. Store financial values as integer paise with currency; choose exact decimal arithmetic for rates/quantities, and define rounding before invoice/royalty/calorie-independent calculations.
+- `Menu(id,businessId,slug,status,liveVersionId,createdBy)` — Operator read/write/publish; Public read live published only; Worker read.
+- `Category(id,menuId,name,displayOrder,status)` — Operator read/write; Public read published; Worker read.
+- `MenuItem(id,menuId,categoryId,name,description,priceMinor,currency,photoKey,availability,status,version)` — Operator read/write/toggle; Public read published; Worker read/render.
+- `Recommendation(id,menuId,itemId,text,displayOrder,status)` — Operator read/write; Public read published valid; Worker read.
+- `PaymentInstruction(id,menuId,upiId,payeeName,text,status)` — Operator read/write; Public read published approved; Worker read.
+- `PublishVersion(id,menuId,version,snapshot,publishedAt)` — Operator read/create; Public read live; Worker create/render.
+- `AuditEntry(actor,action,resource,timestamp,outcome)` — Operator read; service append. Redact configuration secrets.
+
+All entities carry stable IDs, business scope and created/updated timestamps. Prices are integer minor units with currency. Foreign keys prevent cross-restaurant/menu/item relationships. The QR slug is stable across publishes. Exact indexes/limits are implemented after MQ-01 to MQ-05 close.
 
 ## State flow and invariants
+
 `draft → published → available_or_sold_out → archived`
 
-Reject actions that do not apply to the current state; use a version/transaction guard on competing mutations. A failed provider action preserves retryable state and visible failure evidence. Finished/approved financial or contractual outputs are versioned rather than silently overwritten. No public publication or irreversible write is triggered merely by displaying a preview.
+- Valid publish: `draft → published`; edits create a new draft and leave the live menu unchanged until republished.
+- Availability toggle: `published → available_or_sold_out`; the QR slug/URL is unchanged and the change is audited.
+- Archive: `published|available_or_sold_out → archived`; the public menu no longer shows the item and the QR remains valid for the remaining menu.
+- Failed publish/toggle preserves the prior live state and shows retryable evidence.
+- UPI instructions and recommendations never create an order, payment or verified-payment state.
+
+Reject actions that do not apply to the current state and use version guards on publish/toggle mutations. A failed publish/toggle preserves retryable state and visible evidence. No public view changes menu or payment state.
 
 ## Security and privacy model
-- Default single-business scope. Every resource query checks ownership/membership; role checking alone is insufficient. Explicitly public pages expose only publishable fields.
-- Operator authentication: use one maintained auth mechanism with secure sessions/CSRF protection as applicable. If worker-only, restrict OS/service account and configuration access instead. No phone OTP requirement without a real user need.
-- Store secrets on the server/environment; encrypt long-lived provider tokens and rotate on handover. HTTPS; never ship a service key to browser JavaScript.
-- Validate file type/size and identifiers; sanitize rendered rich text; parameterize DB access; rate-limit public entry points; avoid private-network URL fetching and revalidate redirects/DNS for any URL ingestion.
-- Validate provider webhook signature over the required raw payload; reject stale/replayed events when supported; persist before acknowledging when reliable processing requires it.
-- Use test data before production. Agree retention/deletion, access logs, backup retention and third-party processing consent with the client. Do not put original client screenshots/data in public portfolios.
+
+- Single-restaurant scope. Every menu, category, item, recommendation and payment-instruction query checks business ownership; public routes expose only the live published menu.
+- Use one maintained operator auth mechanism with secure sessions. Worker may render/optimize images but cannot change prices/availability or verify payment. Diners have no account or edit access.
+- Validate slug, category/item names, minor-unit prices, photo type/size and UPI format; sanitize rendered text and parameterize database access.
+- Store original photos privately with validated public derivatives for published items, or an equivalent authorized public rendering. Do not expose originals by guessable URL.
+- Record audit entries for publish, price/availability, recommendation/UPI configuration and denied attempts. No order or payment data is collected.
+- Use synthetic menu content until production approval. Agree retention/backup and content ownership before launch.
 
 ## Product-specific safety / design decisions
-- Static UPI link does not prove payment.
-- Avoid collecting order data unless ordering is separately agreed.
-- Allergen text is client-owned.
 
-These are proposed guardrails, not signed ADRs. Full OpenAPI, database DDL, exhaustive state diagrams and vendor-specific code contracts are intentionally deferred until approved scope/provider access.
+- The QR slug/URL never changes when menu content or availability changes.
+- UPI is static instructions/deep link and does not prove payment; no order is created.
+- The recommended block is manually configured; no recommendation engine or personalization is used.
+- Allergen text is client-owned and approved.
+
+These decisions are recorded with Status, Context, Decision and Consequences in `ADR.md`.

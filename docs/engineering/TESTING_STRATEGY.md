@@ -1,33 +1,37 @@
 # Testing and acceptance — MenuQR Pro
 
-Proposed plan; **no tests have been executed and no acceptance passed**.
+Status: **cases defined; execution not yet recorded**. Use approved synthetic menu items/photos and a test UPI ID. Every case needs fixture, environment, result, timestamp, reviewer and sanitized evidence.
 
-## Feature traceability
-| Test / requirement | Scenario | Expected evidence |
-|---|---|---|
-| AT-01 / F1 | Show one restaurant mobile QR menu | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-02 / F2 | Manage categories, item prices and photos | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-03 / F3 | Toggle sold-out items without reprinting QR | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-04 / F4 | Link to approved merchant UPI payment instructions | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
+## Feature acceptance cases
 
-## Domain-specific review
-- Verify the exact sequence `draft → published → available_or_sold_out → archived` on approved fixtures, including a rejected/failed branch; record actual transition guards in implementation tests.
-- Validate the entity relationships in ARCHITECTURE.md: deleting or editing one menu cannot corrupt related item records; archived records follow the agreed retention policy.
-- Review each product-specific constraint below with a named business owner, not only a developer:
-- Static UPI link does not prove payment.
-- Avoid collecting order data unless ordering is separately agreed.
-- Allergen text is client-owned.
+| ID | Feature | Pass case | Fail case |
+|---|---|---|---|
+| MQ-F1-P / MQ-F1-F | Mobile QR menu | **Pass:** the stable QR slug opens the published mobile menu with categories/items/prices/photos and current availability. | **Fail:** invalid slug, unpublished/draft items or load failure does not expose drafts; the prior published version remains available; diner cannot access configuration. |
+| MQ-F2-P / MQ-F2-F | Manage categories/prices/photos | **Pass:** valid category/item/minor-unit price/photo saves within limits and publishes correctly. | **Fail:** invalid price, disallowed/oversize photo, over-limit items or failed upload preserves the draft and does not publish; diner/worker cannot edit; cross-restaurant access is denied. |
+| MQ-F3-P / MQ-F3-F | Sold-out toggle | **Pass:** an operator toggles a published item and the public menu updates while the QR slug/URL stays unchanged. | **Fail:** invalid item/stale version/failed toggle leaves prior availability visible and shows retryable evidence; diner/worker cannot toggle; cross-restaurant access is denied. |
+| MQ-F4-P / MQ-F4-F | UPI instructions | **Pass:** the approved merchant UPI ID/payee/instructions render as a static deep link with a clear “payment not verified” statement. | **Fail:** invalid UPI config is not published and the menu remains usable; no order/payment status is created; diner/worker cannot change config. |
+| MQ-F5-P / MQ-F5-F | Recommended block | **Pass:** one manually selected published/available item renders in the approved order/text. | **Fail:** no selection hides the block; sold-out/unavailable selection follows the approved hide/warn rule; no recommendation engine is used; diner/worker cannot change selection. |
 
-## Automated checks before release
-- Unit: validation boundaries, state guards, deterministic totals/rules and timezone-sensitive dates. Financial units must survive save/read/export without a 100x error.
-- Integration: DB constraints, provider sandbox request/response mapping, denied OAuth scope, timeout/rate limit and expired credentials. No mock-only “production ready” claim.
-- Retry/concurrency: resend one input/event twice, crash after persistence and retry, then prove no duplicate irreversible action. Test concurrent requests to a scarce slot/stock/ticket when applicable.
-- Access control: anonymous user denied on private routes; user A cannot read/update user B objects; operator access cannot disclose secrets. Worker-only configuration permissions tested instead of irrelevant signup tests.
-- Abuse: oversize/malformed upload, injected HTML/script, prompt injection for AI paths, invalid webhook signature and unsafe URLs where those surfaces exist.
-- End-to-end: approved fixture through F1–F4 to final visible artifact/history; UI loading/empty/error/retry states and keyboard/mobile checks where UI exists.
+## State, publish and content checks
 
-## Operational acceptance
-Deploy staging, run smoke test, restore backup into isolated storage/database and verify one representative record/artifact. Validate error notifications without posting private data. Record tested provider sandbox versus production clearly, with consent for any production test transaction.
+- Verify every transition in `PILOT_SPEC.md` §"State and action rules", including draft/publish versioning, availability toggle, archive and failed publish/toggle.
+- Confirm the QR slug/URL and printed asset remain unchanged across price, photo, availability and recommendation edits.
+- Test minor-unit price display, currency, long names/descriptions, photo limits and mobile layout; allergen text remains client-approved.
+- Verify no order, payment, verified-payment or analytics record is created by viewing UPI instructions or recommendations.
+
+## Security and operational checks
+
+- Public sees only published content; drafts, configuration, operator identity and other restaurants are inaccessible; worker cannot change price/availability/UPI.
+- Uploaded photos are type/size checked and originals are not publicly guessable; logs exclude operator secrets and unapproved content.
+- Staging smoke, backup restore and one representative menu/publish/toggle/QR verification are recorded before M3.
 
 ## Release gate / evidence register
-No unresolved critical/high security or data-loss defects; business owner approves F1–F4 and exclusions. Record test ID, fixture, environment, result, timestamp, sanitized screenshot/log and reviewer in the actual handover. All current results are **NOT RUN**. Numeric load/accuracy targets require agreed representative samples; no benchmark is invented here.
+
+No unresolved critical/high security or data-loss defect is accepted. The business owner approves F1–F5, menu/photo/price/UPI/upsell policy and exclusions. All current results are **NOT RUN**.
+
+| Evidence item | Required record |
+|---|---|
+| Test execution | Test ID, fixture ID, environment, result, timestamp and reviewer |
+| Menu evidence | Published version, QR slug, item/price/availability and photo validation result |
+| UPI/upsell evidence | Static UPI validation, no-payment-state check and recommendation visibility result |
+| Handover | Accepted limitations, content/retention owner and client signatory |

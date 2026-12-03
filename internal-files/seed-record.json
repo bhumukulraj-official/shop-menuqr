@@ -30,7 +30,8 @@
       "F1: Show one restaurant mobile QR menu.",
       "F2: Manage categories, item prices and photos.",
       "F3: Toggle sold-out items without reprinting QR.",
-      "F4: Link to approved merchant UPI payment instructions."
+      "F4: Link to approved merchant UPI payment instructions, clearly labelled static and not payment-verified.",
+      "F5: Display one manually configured recommended/upsell block using a published menu item."
     ],
     "timeline": null
   },
@@ -100,20 +101,21 @@
       {
         "id": "M2",
         "name": "M2 — reviewable pilot",
-        "evidence": "Demonstrate F1–F4 and failure handling on staging",
+        "evidence": "Demonstrate F1–F5 and sold-out, static-UPI and recommended-block failure handling on staging",
         "clientApproval": "Owner reviews artifacts and requests in-scope corrections",
         "status": "pending"
       },
       {
         "id": "M3",
         "name": "M3 — handover",
-        "evidence": "Acceptance tests, repository/export, deployment instructions and restore evidence",
+        "evidence": "Acceptance tests, repository/export, deployment instructions and backup/restore evidence",
         "clientApproval": "Named signatory records final acceptance",
         "status": "pending"
       }
     ],
     "goNoGo": [
-      "Static UPI link does not prove payment.",
+      "Static UPI instructions do not prove payment; no payment-verified/order claim is allowed.",
+      "The one recommended/upsell block is manually configured from published menu items.",
       "Avoid collecting order data unless ordering is separately agreed.",
       "Allergen text is client-owned."
     ],

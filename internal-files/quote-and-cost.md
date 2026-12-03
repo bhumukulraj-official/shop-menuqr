@@ -28,8 +28,14 @@ Quote line items on the studio API use rupees.
 POS integration, kitchen routing, automated payment reconciliation, delivery app. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Still open before a quote is sent
-- Tax inclusive or exclusive
-- Revisions included
-- Whether a contract signature is required
-- Quote valid-until date
-- Warranty, support, cancellation and IP terms
+
+| Item | Owner | Status | Due gate / build impact |
+|---|---|---|---|
+| MQ-01 menu/category/item/photo count and file-size limits | Client owner + Studio lead | Open — blocker | M1; blocks menu/photos |
+| MQ-02 price/currency/availability/publish/version rules | Client owner | Open — blocker | M1; blocks menu/sold-out |
+| MQ-03 QR slug/URL/print asset/domain ownership | Client owner | Open — blocker | M1; blocks QR menu |
+| MQ-04 merchant UPI ID/format/payee/instruction wording | Client owner | Open — blocker | M1; blocks UPI instructions |
+| MQ-05 allergen/description text owner and approval | Client owner | Open — blocker | M1/M2; blocks content acceptance |
+| MQ-07 acceptance signatory and menu/photo/UPI fixtures | Client owner | Open — blocker | M2/M3; blocks acceptance |
+| MQ-06 one manually configured recommended/upsell block included; UPI is static instructions, not verified payment | Studio lead + Client owner | Resolved for this pilot, client sign-off required | Added F5 and renamed F4 in PRD/SCOPE/request |
+| MQ-08 tax inclusive/exclusive, revisions, contract signature, quote validity, warranty, support, cancellation and IP | Studio lead + Client owner | Open — commercial gate | Blocks quote/contract |

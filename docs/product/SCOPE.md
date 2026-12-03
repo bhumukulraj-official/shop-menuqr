@@ -1,17 +1,18 @@
 # Scope and commercial plan — MenuQR Pro
 
-**Approved scope and budget.** Price: **₹27,000**. Scope changes need a written change request.
+**Proposed bounded pilot, pending client acceptance.** Price: **₹27,000**. Scope changes need a written change request. The original request remains in `internal-files/request.md`; this file records the recommended pilot boundary after the delivery review.
 
 ## Included pilot
 1. **F1:** Show one restaurant mobile QR menu.
 2. **F2:** Manage categories, item prices and photos.
 3. **F3:** Toggle sold-out items without reprinting QR.
-4. **F4:** Link to approved merchant UPI payment instructions.
+4. **F4:** Link to approved merchant UPI payment instructions, clearly labelled static and not payment-verified.
+5. **F5:** Display one manually configured recommended/upsell block using a published menu item.
 
 One business, one operator unless a requirement explicitly needs branch/staff/end-user roles; one production environment; only the connectors and limits stated above. Where SCOPE differs from the broad portfolio tagline, this bounded pilot governs the proposal.
 
 ## Explicitly excluded / later phase
-POS integration, kitchen routing, automated payment reconciliation, delivery app. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
+POS integration, kitchen routing, ordering, automated payment reconciliation/verification, personalized recommendation engine and delivery app. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Provisional development allocation
 | Work package | Amount |
@@ -28,7 +29,7 @@ Allocation is illustrative, not a committed invoice breakdown. Taxes, hosting, d
 | Gate | Work / evidence | Client approval |
 |---|---|---|
 | M1 — scope feasibility | F1 inputs, sample data, access/permissions and provider sandbox success | Owner approves bounded scope and baseline fixtures |
-| M2 — reviewable pilot | Demonstrate F1–F4 and failure handling on staging | Owner reviews artifacts and requests in-scope corrections |
+| M2 — reviewable pilot | Demonstrate F1–F5 and sold-out, static-UPI and recommended-block failure handling on staging | Owner reviews artifacts and requests in-scope corrections |
 | M3 — handover | Acceptance tests, repository/export, deployment instructions and restore evidence | Named signatory records final acceptance |
 
 Payment proposal (negotiable): 50% ₹13,500 upon accepted quote/agreement; 50% ₹13,500 upon agreed final review gate. Payment rows are separate from technical milestones. Never mark funds received from a user screenshot alone.
@@ -37,8 +38,8 @@ Payment proposal (negotiable): 50% ₹13,500 upon accepted quote/agreement; 50% 
 No delivery date is promised without provider approval and samples. Estimate duration after M1. New connectors, extra roles/branches, larger batch sizes or previously excluded promises require written change request with revised price/date; do not absorb them into this budget. Revision count, warranty length, maintenance pricing, cancellation/refund rules and IP transfer terms remain open commercial decisions, not assumed free services.
 
 ## Go / no-go conditions
-- Static UPI link does not prove payment.
+- Static UPI link does not prove payment. No order or payment-verified state is created.
 - Avoid collecting order data unless ordering is separately agreed.
-- Allergen text is client-owned.
+- Allergen text is client-owned. The recommended block is manually configured, not a recommendation engine.
 
 If provider access is denied, stop and obtain approval for a manual/import fallback or re-quote; do not substitute unauthorized scraping, fabricated responses, fake paid transactions or an undocumented connector.

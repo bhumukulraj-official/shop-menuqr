@@ -8,11 +8,12 @@ Current description: proposed MenuQR Pro pilot for Restaurant / Cafe / Cloud Kit
 | Gate | Evidence | Client approval | Status |
 |---|---|---|---|
 | M1 — scope feasibility | F1 inputs, sample data, access/permissions and provider sandbox success | Owner approves bounded scope and baseline fixtures | pending |
-| M2 — reviewable pilot | Demonstrate F1–F4 and failure handling on staging | Owner reviews artifacts and requests in-scope corrections | pending |
-| M3 — handover | Acceptance tests, repository/export, deployment instructions and restore evidence | Named signatory records final acceptance | pending |
+| M2 — reviewable pilot | Demonstrate F1–F5 and sold-out, static-UPI and recommended-block failure handling on staging | Owner reviews artifacts and requests in-scope corrections | pending |
+| M3 — handover | Acceptance tests, repository/export, deployment instructions and backup/restore evidence | Named signatory records final acceptance | pending |
 
 ## Go / no-go
-- Static UPI link does not prove payment.
+- Static UPI instructions do not prove payment; no payment-verified/order claim is allowed.
+- The one recommended/upsell block is manually configured from published menu items.
 - Avoid collecting order data unless ordering is separately agreed.
 - Allergen text is client-owned.
 
