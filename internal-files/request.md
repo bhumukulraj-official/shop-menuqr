@@ -23,8 +23,8 @@ QR menu with upsells, live out-of-stock toggle, UPI pay.
 - **F4:** Link to approved merchant UPI payment instructions.
 
 ## Budget the request would carry
-- Proposed: ₹8,500
-- Same amount in paise for `POST /requests`: 850000
+- Proposed: ₹27,000
+- Same amount in paise for `POST /requests`: 2700000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set

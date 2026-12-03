@@ -1,6 +1,6 @@
 # Product requirements — MenuQR Pro
 
-Status: approved for build. Budget envelope: ₹8,500.
+Status: approved for build. Budget envelope: ₹27,000.
 
 ## Business problem
 Printing menus costly, no analytics. The original business claims are supplied assumptions, not independently validated market statistics.

@@ -1,6 +1,6 @@
 # MenuQR Pro - Restaurant Smart Menu
 
-- Provisional development budget: **₹8,500** (single-business MVP); within the owner's ₹2,000–₹50,000 range. Tax treatment is unconfirmed.
+- Provisional development budget: **₹27,000** (bounded pilot MVP); within the ₹25,000–₹35,000 project range. Tax treatment is unconfirmed.
 - Intended buyer: Restaurant / Cafe / Cloud Kitchen. This describes a target persona, not a verified customer.
 - Original concept: QR menu with upsells, live out-of-stock toggle, UPI pay.
 - This pack narrows the original promise to an affordable pilot. Original stack suggestions are not mandatory architecture decisions.
