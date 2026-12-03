@@ -1,0 +1,129 @@
+{
+  "repoName": "shop-menuqr",
+  "lane": "shop",
+  "productName": "MenuQR Pro",
+  "displayTitle": "MenuQR Pro - Restaurant Smart Menu",
+  "sourceFolder": "nestlancer-documentation/projects/12-menuqr-pro",
+  "stage": "planning",
+  "seedStatus": "not_seeded",
+  "notes": [
+    "Copied from the planning pack. No quote has been issued, no payment has been received, and no delivery has been accepted.",
+    "Request budget on the studio API is paise. Quote line items are rupees. Payment amounts are paise.",
+    "Assign a real Nestlancer client account before writing seed JSON. Do not mark this project completed in seed until handover evidence exists."
+  ],
+  "request": {
+    "title": "MenuQR Pro - Restaurant Smart Menu",
+    "description": "Printing menus costly, no analytics. The original business claims are supplied assumptions, not independently validated market statistics.",
+    "buildConcept": "QR menu with upsells, live out-of-stock toggle, UPI pay.",
+    "intendedBuyer": "Restaurant / Cafe / Cloud Kitchen",
+    "clientAccount": null,
+    "category": "ecommerce",
+    "currency": "INR",
+    "budget": {
+      "proposedRupees": 8500,
+      "proposedPaise": 850000,
+      "minPaise": 850000,
+      "maxPaise": 850000,
+      "flexible": false
+    },
+    "requirements": [
+      "F1: Show one restaurant mobile QR menu.",
+      "F2: Manage categories, item prices and photos.",
+      "F3: Toggle sold-out items without reprinting QR.",
+      "F4: Link to approved merchant UPI payment instructions."
+    ],
+    "timeline": null
+  },
+  "quote": {
+    "status": "not_issued",
+    "currency": "INR",
+    "taxPercentage": null,
+    "taxNote": "Tax treatment is unconfirmed. Hosting, domains, messaging, API fees and payment transaction fees are excluded and paid by the client.",
+    "totalRupees": 8500,
+    "totalPaise": 850000,
+    "pilotLabel": "single-business MVP",
+    "lineItems": [
+      {
+        "description": "Brief, prototype and provider feasibility",
+        "quantity": 1,
+        "unitPriceRupees": 1700,
+        "unitPricePaise": 170000
+      },
+      {
+        "description": "Implement the approved pilot workflow",
+        "quantity": 1,
+        "unitPriceRupees": 4675,
+        "unitPricePaise": 467500
+      },
+      {
+        "description": "Acceptance tests and defect corrections",
+        "quantity": 1,
+        "unitPriceRupees": 1275,
+        "unitPricePaise": 127500
+      },
+      {
+        "description": "Deployment instructions and handover",
+        "quantity": 1,
+        "unitPriceRupees": 850,
+        "unitPricePaise": 85000
+      }
+    ],
+    "schedule": {
+      "label": "50/50",
+      "advance": {
+        "when": "accepted quote/agreement",
+        "rupees": 4250,
+        "paise": 425000
+      },
+      "final": {
+        "when": "agreed final review gate",
+        "rupees": 4250,
+        "paise": 425000
+      }
+    },
+    "revisionsIncluded": null,
+    "requiresContract": null,
+    "validUntil": null,
+    "excludedScope": "POS integration, kitchen routing, automated payment reconciliation, delivery app. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification."
+  },
+  "delivery": {
+    "status": "not_started",
+    "truthfulDescription": "proposed MenuQR Pro pilot for Restaurant / Cafe / Cloud Kitchen",
+    "gates": [
+      {
+        "id": "M1",
+        "name": "M1 — scope feasibility",
+        "evidence": "F1 inputs, sample data, access/permissions and provider sandbox success",
+        "clientApproval": "Owner approves bounded scope and baseline fixtures",
+        "status": "pending"
+      },
+      {
+        "id": "M2",
+        "name": "M2 — reviewable pilot",
+        "evidence": "Demonstrate F1–F4 and failure handling on staging",
+        "clientApproval": "Owner reviews artifacts and requests in-scope corrections",
+        "status": "pending"
+      },
+      {
+        "id": "M3",
+        "name": "M3 — handover",
+        "evidence": "Acceptance tests, repository/export, deployment instructions and restore evidence",
+        "clientApproval": "Named signatory records final acceptance",
+        "status": "pending"
+      }
+    ],
+    "goNoGo": [
+      "Static UPI link does not prove payment.",
+      "Avoid collecting order data unless ordering is separately agreed.",
+      "Allergen text is client-owned."
+    ],
+    "repositoryUrl": null,
+    "deploymentUrl": null,
+    "acceptance": {
+      "signatory": null,
+      "date": null
+    },
+    "paymentsReceived": [],
+    "finalDelivery": null
+  }
+}
